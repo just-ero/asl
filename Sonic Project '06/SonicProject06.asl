@@ -6,6 +6,8 @@ startup
   vars.Helper.GameName = "Sonic Project '06";
   vars.Helper.LoadSceneManager = true;
 
+  settings.Add("sectionSplit", false, "Split on section change");
+
   vars.Helper.AlertLoadless();
 }
 
@@ -50,6 +52,7 @@ start
 split
 {
   return old.State == 2 && current.State == 5
+    || settings["sectionSplit"] && old.Level != current.Level && old.Level != "MainMenu" && current.Level != "MainMenu" && current.State != 0
     /* || old.CheckPoint != current.CheckPoint && settings[current.CheckPoint] */;
 }
 
